@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1016">
+  <title>Northstar — Crypto market</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Northstar home"><span class="brand-mark">N</span> northstar<span class="brand-dot">.</span></a>
+    <div class="top-meta"><span class="live-dot"></span><span id="market-status">Connecting to markets…</span><span class="divider"></span><span id="updated-at">—</span><button id="refresh" class="icon-button" aria-label="Refresh prices" title="Refresh prices">↻</button></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">MARKET OVERVIEW <span id="market-date"></span></p><h1>Crypto, at a glance.</h1><p class="subhead">A clearer view of the market. Prices refresh every minute.</p></div>
+      <label class="currency-select">Display in <select id="currency" aria-label="Display currency"><option value="usd">USD</option><option value="eur">EUR</option><option value="gbp">GBP</option><option value="jpy">JPY</option><option value="cad">CAD</option></select></label>
+    </section>
+    <section class="stats" aria-label="Market summary">
+      <article class="stat-card"><span class="stat-label">Tracked assets</span><strong id="asset-count">—</strong><span class="stat-foot">Top market movers</span></article>
+      <article class="stat-card"><span class="stat-label">Bitcoin</span><strong id="btc-price">—</strong><span id="btc-change" class="stat-foot">Loading market data</span></article>
+      <article class="stat-card"><span class="stat-label">Your watchlist</span><strong id="watch-count">0 assets</strong><span class="stat-foot">Saved on this device</span></article>
+    </section>
+    <section class="workspace">
+      <div class="market-panel panel">
+        <div class="panel-heading"><div><p class="eyebrow">ASSETS</p><h2>Market list</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name or ticker" aria-label="Search cryptocurrencies"></label></div>
+        <div class="filters" role="group" aria-label="Asset filter"><button class="filter active" data-filter="all">All assets</button><button class="filter" data-filter="watch">Watchlist <span id="watch-filter-count">0</span></button></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Asset</th><th scope="col">Price</th><th scope="col">24h</th><th scope="col">Market cap</th><th scope="col" aria-label="Watchlist"></th></tr></thead><tbody id="coins"><tr><td colspan="5" class="empty">Loading market prices…</td></tr></tbody></table></div>
+        <p id="market-message" class="message" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="side-column">
+        <section class="panel detail-panel">
+          <div class="panel-heading compact"><div><p class="eyebrow">PRICE HISTORY</p><h2 id="detail-title">Bitcoin</h2></div><span id="detail-symbol" class="symbol-tag">BTC</span></div>
+          <strong id="detail-price" class="detail-price">—</strong><span id="detail-change" class="detail-change">Choose an asset</span>
+          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Bitcoin price chart">Price chart is unavailable.</canvas><p id="chart-state" class="chart-state">Price history will appear here.</p></div>
+          <div class="ranges" role="group" aria-label="Chart time range"><button class="range active" data-days="1">1D</button><button class="range" data-days="7">1W</button><button class="range" data-days="30">1M</button><button class="range" data-days="365">1Y</button></div>
+        </section>
+        <section class="panel portfolio-panel">
+          <div class="panel-heading compact"><div><p class="eyebrow">YOUR PORTFOLIO</p><h2>Holdings</h2></div></div>
+          <form id="holding-form" class="holding-form"><label>Asset<select id="holding-coin" aria-label="Asset to add"></select></label><label>Amount<input id="holding-amount" type="number" step="any" min="0" placeholder="0.00" required aria-label="Amount held"></label><button type="submit" class="primary-button">Add holding</button></form>
+          <ul id="holdings" class="holdings"><li class="muted">Add an asset to track its value.</li></ul>
+          <p id="portfolio-total" class="portfolio-total">Total value <strong>—</strong></p>
+        </section>
+        <section class="panel alert-panel"><div><p class="eyebrow">PRICE ALERT</p><h2>Stay in the loop</h2><p>Get a browser notification when an asset crosses your target.</p></div>
+          <form id="alert-form" class="alert-form"><label>Asset<select id="alert-coin" aria-label="Asset for price alert"></select></label><label>Target price<input id="alert-price" type="number" step="any" min="0" placeholder="e.g. 70000" required aria-label="Target price"></label><button class="secondary-button" type="submit">Set alert</button></form><p>Alerts use the selected display currency and are checked while it is selected.</p><ul id="alerts" class="alerts"></ul>
+        </section>
+      </aside>
+    </section>
+    <footer>Market data provided by CoinGecko. Not investment advice.</footer>
+  </main>
+</body>
+</html>

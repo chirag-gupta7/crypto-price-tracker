@@ -1,0 +1,27 @@
+Objective: Monitor cryptocurrency prices and trends.
+Technical Stack: React, CoinGecko API, Chart.js
+Features:
+
+List top 50 cryptocurrencies
+Display price, 24h change, market cap
+Search crypto by name/symbol
+Price charts (1D, 1W, 1M, 1Y)
+Price alerts (local notifications)
+Watchlist functionality
+Portfolio tracker (input holdings)
+Currency conversion (USD, EUR, etc.)
+Refresh data every 60 seconds
+Color-coded gains (green) and losses (red)
+
+UI Requirements:
+
+Table view for crypto list
+Detail page with price chart
+Dashboard for watchlist
+Mobile-responsive tables
+
+API Integration:
+
+CoinGecko API for prices and charts
+Handle API rate limits
+Cache data for 60 seconds
